@@ -31,7 +31,10 @@ auto main(int argc, const char *argv[]) -> int
                   << tsumugi::error_to_string(source_result.error()) << std::endl;
         return 1;
     }
-    auto &source_content  = source_result.value();
+    auto &source_content = source_result.value();
+
+    std::cout << "Source content:\n"
+              << "\e[34m" << source_content << "\e[0m" << std::endl;
 
     auto tokenizer_result = tsumugi::tokenizer::tokenizer::make(source_content);
     if (!tokenizer_result)
