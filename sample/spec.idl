@@ -1,8 +1,34 @@
 // This file is part of Koito, licensed under the MIT License (MIT).
+// types: string (c-style char[length + null]), word, uword, float, bool, and array of these types
 
+// translate to namespace
 module koito {
     operation hello { 
-        call(name: string);
-        reply();
+        (name: string) -> (response: string);
+    }
+
+    operation add {
+        (lhs: int, rhs: int) -> (result: int);
+    }
+
+    operation oneway {
+        (message: string) -> ();
+    }
+
+    module nested {
+        operation nested_op {
+            (value: float) -> (result: float);
+        }
+    }
+}
+
+operation global_op {
+    (flag: bool) -> (result: bool);
+}
+
+// other ways to define module and operation
+module koito::submodule {
+    operation sub_op {
+        (array: int[]) -> (sum: int);
     }
 }
