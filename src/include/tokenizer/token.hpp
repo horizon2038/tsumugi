@@ -20,11 +20,33 @@ namespace tsumugi::tokenizer
             bool is_open { false };
         };
 
+        struct bracket
+        {
+            bool is_open { false };
+        };
+
         struct colon
         {
         };
 
         struct semicolon
+        {
+        };
+
+        struct hyphen
+        {
+        };
+
+        struct arrow
+        {
+            bool is_forward { false };
+        };
+
+        struct comma
+        {
+        };
+
+        struct dot
         {
         };
 
@@ -42,8 +64,8 @@ namespace tsumugi::tokenizer
         {
         };
 
-        using kind
-            = std::variant<paren, brace, colon, semicolon, identifier, number, eof>;
+        using kind = std::
+            variant<paren, brace, bracket, colon, semicolon, hyphen, arrow, identifier, comma, dot, number, eof>;
     }
 
     struct token
@@ -68,6 +90,11 @@ namespace tsumugi::tokenizer
                     std::cout << "Brace: " << (arg.is_open ? "open" : "close")
                               << std::endl;
                 }
+                else if constexpr (std::is_same_v<T, token_info::bracket>)
+                {
+                    std::cout << "Bracket: " << (arg.is_open ? "open" : "close")
+                              << std::endl;
+                }
                 else if constexpr (std::is_same_v<T, token_info::colon>)
                 {
                     std::cout << "Colon" << std::endl;
@@ -75,6 +102,24 @@ namespace tsumugi::tokenizer
                 else if constexpr (std::is_same_v<T, token_info::semicolon>)
                 {
                     std::cout << "Semicolon" << std::endl;
+                }
+                else if constexpr (std::is_same_v<T, token_info::hyphen>)
+                {
+                    std::cout << "Hyphen" << std::endl;
+                }
+                else if constexpr (std::is_same_v<T, token_info::arrow>)
+                {
+                    std::cout
+                        << "Arrow: " << (arg.is_forward ? "forward" : "backward")
+                        << std::endl;
+                }
+                else if constexpr (std::is_same_v<T, token_info::comma>)
+                {
+                    std::cout << "Comma" << std::endl;
+                }
+                else if constexpr (std::is_same_v<T, token_info::dot>)
+                {
+                    std::cout << "Dot" << std::endl;
                 }
                 else if constexpr (std::is_same_v<T, token_info::identifier>)
                 {
