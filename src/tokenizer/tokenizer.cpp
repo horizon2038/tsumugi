@@ -62,6 +62,16 @@ namespace tsumugi::tokenizer
                     return token { token_info::paren { false }, position - 1 };
                 }
 
+            case '[' :
+                {
+                    return token { token_info::bracket { true }, position - 1 };
+                }
+
+            case ']' :
+                {
+                    return token { token_info::bracket { false }, position - 1 };
+                }
+
             case ';' :
                 {
                     return token { token_info::semicolon {}, position - 1 };
@@ -70,6 +80,42 @@ namespace tsumugi::tokenizer
             case ':' :
                 {
                     return token { token_info::colon {}, position - 1 };
+                }
+
+            case '-' :
+                {
+                    if (position < source_internal.size()
+                        && source_internal[position] == '>')
+                    {
+                        position += 2;
+                        return token { token_info::arrow { true }, position - 2 };
+                    }
+                    else if (position < source_internal.size()
+                             && source_internal[position] == '<')
+                    {
+                        position += 2;
+                        return token { token_info::arrow { false }, position - 2 };
+                    }
+                    else
+                    {
+                        std::cout << "position: " << position - 1 << std::endl;
+                        std::cout << "current_char: " << current_char << std::endl;
+                        std::cout << "next_char: " << source_internal[position]
+                                  << std::endl;
+                        std::cout << "next next_char: "
+                                  << source_internal[position + 1] << std::endl;
+                        return token { token_info::hyphen {}, position - 1 };
+                    }
+                }
+
+            case ',' :
+                {
+                    return token { token_info::comma {}, position - 1 };
+                }
+
+            case '.' :
+                {
+                    return token { token_info::dot {}, position - 1 };
                 }
 
             default :
@@ -154,10 +200,34 @@ namespace tsumugi::tokenizer
     {
         while (position < source_internal.size())
         {
+            skip_whitespace();
+
+            /*
+            std::cout << "current position: " << position << std::endl;
+            std::cout << "current char: " << source_internal[position] <<
+            std::endl; std::cout << "next char: " << source_internal[position +
+            1]
+                      << std::endl;
+            */
+
+            // if we reach the end of the source, break the loop
+            if (source_internal[position] == '\0')
+            {
+                break;
+            }
+
+            if (position + 1 >= source_internal.size())
+            {
+                break;
+            }
+
+            if (source_internal[position] != '/')
+            {
+                break;
+            }
+
             // // comment
-            if (source_internal[position] == '/'
-                && position + 1 < source_internal.size()
-                && source_internal[position + 1] == '/')
+            if (source_internal[position + 1] == '/')
             {
                 position += 2;
                 while (position < source_internal.size()
@@ -169,9 +239,7 @@ namespace tsumugi::tokenizer
             }
 
             // /* comment */
-            if (source_internal[position] == '/'
-                && position + 1 < source_internal.size()
-                && source_internal[position + 1] == '*')
+            if (source_internal[position + 1] == '*')
             {
                 position += 2;
                 while (position + 1 < source_internal.size())
