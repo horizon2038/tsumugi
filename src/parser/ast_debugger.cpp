@@ -43,6 +43,12 @@ namespace tsumugi::ast
             return;
         }
 
+        if (declaration.is_notification())
+        {
+            print_notification(declaration.as_notification(), output, indent_level);
+            return;
+        }
+
         print_indent(output, indent_level);
         output << "unknown_declaration" << '\n';
     }
@@ -117,6 +123,18 @@ namespace tsumugi::ast
         {
             print_parameter(parameter, output, indent_level + 2);
         }
+    }
+
+    auto debugger::print_notification(
+        const notification &notification,
+        std::ostream       &output,
+        std::size_t         indent_level
+    ) -> void
+    {
+        print_indent(output, indent_level);
+        output << "notification"
+               << " name=" << notification.name
+               << " bit_number=" << notification.bit_number << '\n';
     }
 
     auto debugger::print_parameter(

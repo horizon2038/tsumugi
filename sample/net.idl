@@ -1,0 +1,18 @@
+// net-server IDL definition for a simple network server that can send and receive packets, as well as report its current status.
+
+module net_server {
+    module packet {
+        operation send = 1 {
+            (data: byte[1024]) -> (is_ok: bool, error_code: word);
+        }
+        operation receive = 2 {
+            () -> (data: byte[1024], is_ok: bool, error_code: word);
+        }
+    }
+    operation information = 3 {
+        () -> (mac: string, ip: string, link_status: bool);
+    }
+
+    notification notify = 1;
+    notification full = 2;
+}

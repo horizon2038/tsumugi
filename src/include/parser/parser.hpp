@@ -40,6 +40,7 @@ namespace tsumugi::parser
         auto parse_declaration(void) -> result<ast::declaration>;
         auto parse_module(void) -> result<ast::module>;
         auto parse_operation(void) -> result<ast::operation>;
+        auto parse_notification(void) -> result<ast::notification>;
 
         auto parse_namespace_path(void) -> result<std::vector<std::string>>;
         auto parse_optional_operation_tag(void)

@@ -37,6 +37,12 @@ namespace tsumugi::ast
             std::size_t      indent_level
         ) -> void;
 
+        static auto print_notification(
+            const notification &notification,
+            std::ostream       &output,
+            std::size_t         indent_level
+        ) -> void;
+
         static auto print_parameter(
             const parameter &parameter,
             std::ostream    &output,

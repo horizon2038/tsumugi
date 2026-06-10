@@ -125,6 +125,20 @@ namespace tsumugi::parser
             return ast::declaration::make_operation(std::move(*operation_result));
         }
 
+        if (is_identifier("notification"))
+        {
+            auto notification_result = parse_notification();
+
+            if (!notification_result)
+            {
+                return std::unexpected { notification_result.error() };
+            }
+
+            return ast::declaration::make_notification(
+                std::move(*notification_result)
+            );
+        }
+
         if (is_eof())
         {
             return std::unexpected { error::UNEXPECTED_EOF };
@@ -296,6 +310,50 @@ namespace tsumugi::parser
         }
 
         return parsed_operation;
+    }
+
+    auto parser::parse_notification(void) -> result<ast::notification>
+    {
+        auto notification_keyword_result = expect_identifier("notification");
+
+        if (!notification_keyword_result)
+        {
+            return std::unexpected { notification_keyword_result.error() };
+        }
+
+        auto notification_name_result = expect_identifier();
+
+        if (!notification_name_result)
+        {
+            return std::unexpected { notification_name_result.error() };
+        }
+
+        auto equal_result = expect_equal();
+
+        if (!equal_result)
+        {
+            return std::unexpected { equal_result.error() };
+        }
+
+        auto bit_number_result = expect_number_u64();
+
+        if (!bit_number_result)
+        {
+            return std::unexpected { bit_number_result.error() };
+        }
+
+        auto semicolon_result = expect_semicolon();
+
+        if (!semicolon_result)
+        {
+            return std::unexpected { semicolon_result.error() };
+        }
+
+        ast::notification parsed_notification {};
+        parsed_notification.name       = std::move(*notification_name_result);
+        parsed_notification.bit_number = *bit_number_result;
+
+        return parsed_notification;
     }
 
     auto parser::parse_namespace_path(void) -> result<std::vector<std::string>>

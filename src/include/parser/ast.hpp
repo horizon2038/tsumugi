@@ -36,24 +36,37 @@ namespace tsumugi::ast
         std::vector<parameter>   response_parameters {};
     };
 
+    struct notification
+    {
+        std::string name {};
+        uintmax_t   bit_number {};
+    };
+
     struct module;
 
     struct declaration
     {
-        using value_type = std::variant<std::unique_ptr<module>, operation>;
+        using value_type
+            = std::variant<std::unique_ptr<module>, operation, notification>;
         value_type value;
 
         static auto make_module(module parsed_module) -> declaration;
         static auto make_operation(operation parsed_operation) -> declaration;
+        static auto make_notification(notification parsed_notification)
+            -> declaration;
 
         auto is_module(void) const -> bool;
         auto is_operation(void) const -> bool;
+        auto is_notification(void) const -> bool;
 
         auto as_module(void) -> module &;
         auto as_module(void) const -> const module &;
 
         auto as_operation(void) -> operation &;
         auto as_operation(void) const -> const operation &;
+
+        auto as_notification(void) -> notification &;
+        auto as_notification(void) const -> const notification &;
     };
 
     struct module
