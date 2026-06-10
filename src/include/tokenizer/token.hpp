@@ -29,6 +29,10 @@ namespace tsumugi::tokenizer
         {
         };
 
+        struct scope_resolution
+        {
+        };
+
         struct semicolon
         {
         };
@@ -64,8 +68,20 @@ namespace tsumugi::tokenizer
         {
         };
 
-        using kind = std::
-            variant<paren, brace, bracket, colon, semicolon, hyphen, arrow, identifier, comma, dot, number, eof>;
+        using kind = std::variant<
+            paren,
+            brace,
+            bracket,
+            colon,
+            scope_resolution,
+            semicolon,
+            hyphen,
+            arrow,
+            identifier,
+            comma,
+            dot,
+            number,
+            eof>;
     }
 
     struct token
@@ -98,6 +114,10 @@ namespace tsumugi::tokenizer
                 else if constexpr (std::is_same_v<T, token_info::colon>)
                 {
                     std::cout << "Colon" << std::endl;
+                }
+                else if constexpr (std::is_same_v<T, token_info::scope_resolution>)
+                {
+                    std::cout << "Scope resolution" << std::endl;
                 }
                 else if constexpr (std::is_same_v<T, token_info::semicolon>)
                 {

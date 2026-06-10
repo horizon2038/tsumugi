@@ -29,6 +29,11 @@ namespace tsumugi::tokenizer
         skip_comments();
         skip_whitespace();
 
+        if (position >= source_internal.size())
+        {
+            return token { token_info::eof {}, position };
+        }
+
         auto current_char = source_internal[position++];
 
         switch (current_char)
@@ -79,6 +84,15 @@ namespace tsumugi::tokenizer
 
             case ':' :
                 {
+                    if (position < source_internal.size()
+                        && source_internal[position] == ':')
+                    {
+                        auto scope_position  = position - 1;
+                        position            += 1;
+                        return token { token_info::scope_resolution {},
+                                       scope_position };
+                    }
+
                     return token { token_info::colon {}, position - 1 };
                 }
 
@@ -87,14 +101,14 @@ namespace tsumugi::tokenizer
                     if (position < source_internal.size()
                         && source_internal[position] == '>')
                     {
-                        position += 2;
-                        return token { token_info::arrow { true }, position - 2 };
+                        position += 1;
+                        return token { token_info::arrow { true }, position - 1 };
                     }
                     else if (position < source_internal.size()
                              && source_internal[position] == '<')
                     {
-                        position += 2;
-                        return token { token_info::arrow { false }, position - 2 };
+                        position += 1;
+                        return token { token_info::arrow { false }, position - 1 };
                     }
                     else
                     {
@@ -172,6 +186,8 @@ namespace tsumugi::tokenizer
         }
 
         // unreachable
+        //
+        // if (position >=
         return std::unexpected { error::INVALID_FORMAT };
     }
 
@@ -201,6 +217,10 @@ namespace tsumugi::tokenizer
         while (position < source_internal.size())
         {
             skip_whitespace();
+            if (position >= source_internal.size())
+            {
+                break;
+            }
 
             /*
             std::cout << "current position: " << position << std::endl;
