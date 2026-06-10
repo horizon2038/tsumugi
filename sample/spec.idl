@@ -1,21 +1,21 @@
 // This file is part of Koito, licensed under the MIT License (MIT).
-// types: string (c-style char[length + null]), word, uword, float, bool, and array of these types
+// types: string (c-style char[length + null]), word, uword, byte, float, bool, and array of these types
 
 // translate to namespace
 module koito {
-    operation hello { 
+    operation hello = 1 { 
         (name: string) -> (response: string);
     }
 
-    operation add {
-        (lhs: int, rhs: int) -> (result: int);
+    operation add = 2{
+        (lhs: sword, rhs: sword) -> (result: sword);
     }
 
-    operation oneway {
+    operation oneway = 3 {
         (message: string) -> ();
     }
 
-    module nested {
+    module nested = 4 {
         operation nested_op {
             (value: float) -> (result: float);
         }
@@ -27,8 +27,10 @@ operation global_op {
 }
 
 // other ways to define module and operation
+// same as: module koito { module submodule { ... } }
 module koito::submodule {
     operation sub_op {
-        (array: int[]) -> (sum: int);
+        // array[] is not allowed, must specify length
+        (array: sword[8]) -> (sum: sword);
     }
 }
