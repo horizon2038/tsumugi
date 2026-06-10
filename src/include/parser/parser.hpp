@@ -56,6 +56,7 @@ namespace tsumugi::parser
         auto is_open_bracket(void) const -> bool;
         auto is_equal(void) const -> bool;
         auto is_comma(void) const -> bool;
+        auto is_scope_resolution(void) const -> bool;
 
         auto expect_identifier(void) -> result<std::string>;
         auto expect_identifier(std::string_view expected_value) -> result<void>;
@@ -74,6 +75,7 @@ namespace tsumugi::parser
         auto expect_equal(void) -> result<void>;
         auto expect_arrow(void) -> result<void>;
         auto expect_semicolon(void) -> result<void>;
+        auto expect_scope_resolution(void) -> result<void>;
 
         auto consume_comma_if_exists(void) -> result<bool>;
 

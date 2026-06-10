@@ -15,21 +15,21 @@ module koito {
         (message: string) -> ();
     }
 
-    module nested = 4 {
-        operation nested_op {
+    module nested {
+        operation nested_op = 4 {
             (value: float) -> (result: float);
         }
     }
 }
 
-operation global_op {
+operation global_op = 5 {
     (flag: bool) -> (result: bool);
 }
 
 // other ways to define module and operation
 // same as: module koito { module submodule { ... } }
 module koito::submodule {
-    operation sub_op {
+    operation sub_op = 6{
         // array[] is not allowed, must specify length
         (array: sword[8]) -> (sum: sword);
     }

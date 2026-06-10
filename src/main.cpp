@@ -1,11 +1,17 @@
+// common
 #include <error.hpp>
-#include <inja/inja.hpp>
-#include <parser/parser.hpp>
+// source
 #include <source/source.hpp>
+// tokenizer
 #include <tokenizer/tokenizer.hpp>
-#include <variant>
-
+// parser
+#include <parser/ast_debugger.hpp>
+#include <parser/parser.hpp>
+// thirdparty
+#include <inja/inja.hpp>
+// std
 #include <iostream>
+#include <variant>
 
 auto main(int argc, const char *argv[]) -> int
 {
@@ -84,4 +90,12 @@ auto main(int argc, const char *argv[]) -> int
     auto &parser           = parser_result.value();
 
     auto &&document_result = parser.parse_document();
+    if (!document_result)
+    {
+        std::cerr << "Error parsing document: "
+                  << tsumugi::error_to_string(document_result.error())
+                  << std::endl;
+        return 1;
+    }
+    tsumugi::ast::debugger::print(document_result.value(), std::cout);
 }

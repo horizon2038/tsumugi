@@ -311,13 +311,13 @@ namespace tsumugi::parser
 
         namespace_path.push_back(std::move(*first_identifier_result));
 
-        while (holds<tokenizer::token_info::colon>(current_token))
+        while (is_scope_resolution())
         {
-            auto double_colon_result = expect_double_colon();
+            auto scope_resolution_result = expect_scope_resolution();
 
-            if (!double_colon_result)
+            if (!scope_resolution_result)
             {
-                return std::unexpected { double_colon_result.error() };
+                return std::unexpected { scope_resolution_result.error() };
             }
 
             auto identifier_result = expect_identifier();
@@ -533,6 +533,11 @@ namespace tsumugi::parser
     auto parser::is_comma(void) const -> bool
     {
         return holds<tokenizer::token_info::comma>(current_token);
+    }
+
+    auto parser::is_scope_resolution(void) const -> bool
+    {
+        return holds<tokenizer::token_info::scope_resolution>(current_token);
     }
 
     auto parser::expect_identifier(void) -> result<std::string>
@@ -754,6 +759,21 @@ namespace tsumugi::parser
     auto parser::expect_semicolon(void) -> result<void>
     {
         if (!holds<tokenizer::token_info::semicolon>(current_token))
+        {
+            if (is_eof())
+            {
+                return std::unexpected { error::UNEXPECTED_EOF };
+            }
+
+            return std::unexpected { error::UNEXPECTED_TOKEN };
+        }
+
+        return advance();
+    }
+
+    auto parser::expect_scope_resolution(void) -> result<void>
+    {
+        if (!is_scope_resolution())
         {
             if (is_eof())
             {
