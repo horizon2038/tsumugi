@@ -46,6 +46,10 @@ namespace tsumugi::tokenizer
             bool is_forward { false };
         };
 
+        struct equal
+        {
+        };
+
         struct comma
         {
         };
@@ -77,6 +81,7 @@ namespace tsumugi::tokenizer
             semicolon,
             hyphen,
             arrow,
+            equal,
             identifier,
             comma,
             dot,
@@ -132,6 +137,10 @@ namespace tsumugi::tokenizer
                     std::cout
                         << "Arrow: " << (arg.is_forward ? "forward" : "backward")
                         << std::endl;
+                }
+                else if constexpr (std::is_same_v<T, token_info::equal>)
+                {
+                    std::cout << "Equal" << std::endl;
                 }
                 else if constexpr (std::is_same_v<T, token_info::comma>)
                 {

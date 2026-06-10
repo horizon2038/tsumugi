@@ -1,6 +1,9 @@
 #include <error.hpp>
+#include <inja/inja.hpp>
+#include <parser/parser.hpp>
 #include <source/source.hpp>
 #include <tokenizer/tokenizer.hpp>
+#include <variant>
 
 #include <iostream>
 
@@ -46,6 +49,7 @@ auto main(int argc, const char *argv[]) -> int
     }
     auto &tokenizer = tokenizer_result.value();
 
+    /*
     std::vector<tsumugi::tokenizer::token> tokens;
     while (true)
     {
@@ -62,11 +66,22 @@ auto main(int argc, const char *argv[]) -> int
         tokens.push_back(token);
 
         // Check for EOF token
-        if (std::holds_alternative<tsumugi::tokenizer::token_info::eof>(token.kind))
+        if
+    (std::holds_alternative<tsumugi::tokenizer::token_info::eof>(token.kind))
         {
             break;
         }
     }
+    */
 
-    return 0;
+    auto parser_result = tsumugi::parser::parser::make(std::move(tokenizer));
+    if (!parser_result)
+    {
+        std::cerr << "Error creating parser: "
+                  << tsumugi::error_to_string(parser_result.error()) << std::endl;
+        return 1;
+    }
+    auto &parser           = parser_result.value();
+
+    auto &&document_result = parser.parse_document();
 }

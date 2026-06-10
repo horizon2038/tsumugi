@@ -6,9 +6,10 @@
 namespace tsumugi
 {
     template<typename E>
-    inline constexpr auto error_to_string(E error) -> std::string
+    inline auto error_to_string(E error) -> std::string
     {
         return "Undefined error";
     }
 }
+
 #endif

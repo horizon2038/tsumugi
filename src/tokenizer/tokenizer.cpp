@@ -122,6 +122,11 @@ namespace tsumugi::tokenizer
                     }
                 }
 
+            case '=' :
+                {
+                    return token { token_info::equal {}, position - 1 };
+                }
+
             case ',' :
                 {
                     return token { token_info::comma {}, position - 1 };

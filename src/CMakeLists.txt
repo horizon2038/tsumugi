@@ -25,3 +25,4 @@ add_custom_target(
     COMMENT "Running ${PROJECT_NAME}"
 )
 
+add_subdirectory(libraries)

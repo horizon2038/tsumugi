@@ -43,8 +43,7 @@ namespace tsumugi::tokenizer
 namespace tsumugi
 {
     template<>
-    inline constexpr auto error_to_string(tokenizer::tokenizer::error error)
-        -> std::string
+    inline auto error_to_string(tokenizer::tokenizer::error error) -> std::string
     {
         switch (error)
         {
